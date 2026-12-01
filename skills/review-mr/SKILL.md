@@ -7,7 +7,7 @@ metadata:
   category: review
   repository: "https://github.com/MjStryker/operator-agent-kit"
   status: experimental
-  version: "0.2"
+  version: "0.3"
 disable-model-invocation: true
 ---
 
@@ -41,6 +41,8 @@ If the agent's skill catalog lists review or quality-checklist skills for a doma
 
 Run relevant read-only checks when feasible. Record what each check actually establishes. Separate problems introduced by the change from pre-existing behavior.
 
+A check that the review or a loaded checklist skill asks for and that was not run goes in `Remaining unknowns` with its reason. Reading a check is not running it.
+
 ## Output
 
 Prioritize findings by impact. For each include:
@@ -59,7 +61,7 @@ Then provide:
 
 - `Context used`: project documents read, and checklist skills loaded or declined.
 - `Checked and looks sound`: coverage evidence for important checks that passed.
-- `Remaining unknowns`: material unavailable information, or `none`.
+- `Remaining unknowns`: material unavailable information, requested checks not run with their reason, or `none`.
 - `Verdict`: `ready to merge | ready after named verifications | revise before merge | blocked on a decision or missing evidence`.
 
 State directly when there are no blockers.
