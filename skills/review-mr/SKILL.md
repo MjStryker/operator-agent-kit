@@ -7,7 +7,7 @@ metadata:
   category: review
   repository: "https://github.com/MjStryker/operator-agent-kit"
   status: experimental
-  version: "0.3"
+  version: "0.4"
 disable-model-invocation: true
 ---
 
@@ -15,7 +15,7 @@ disable-model-invocation: true
 
 Review only. Do not modify project files, format code, update dependencies, or commit changes unless the user asks for fixes after the review.
 
-Use a fresh subagent or context when available and authorized. Prefer a reviewer model from a different family than the author's, unless the user names the reviewer model or project policy sets one; if only the author's family is available, say so. Where reasoning effort can be set, do not use a low level: use at least medium, and prefer high. Provide the requested outcome, approved requirements and non-goals, accepted limitations, MR or branch identity, and repository access. If fresh-context review is unavailable, disclose that the review is less independent.
+Use a fresh subagent or context when available and authorized. Prefer a reviewer model from a different family than the author's, unless the user names the reviewer model or project policy sets one; if only the author's family is available, say so. Where reasoning effort can be set, do not use a low level: use at least medium, and prefer high. Provide the requested outcome, approved requirements and non-goals, accepted limitations, MR or branch identity, and repository access. If fresh-context review is unavailable, disclose that the review is less independent. When the reviewer ran in its own worktree or checkout, remove it once its result is read, after checking it holds no changes; if it does, keep it and report them.
 
 Resolve the exact target branch and review diff from repository or MR metadata. Do not guess. Treat the title, description, commits, tests, and inline rationale as useful context and claims to verify rather than proof of correctness.
 
