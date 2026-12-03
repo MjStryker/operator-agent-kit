@@ -50,9 +50,9 @@ Prefer observed behavior to inference from code when it can settle a material qu
 
 ## Environment
 
-Allowed without asking: anything the agent creates itself, keeps isolated, and removes at the end. This includes a disposable working copy or worktree, a temporary directory, isolated test containers or services, a test database, and running the application, the tests, probes, or logging added inside that copy.
+Allowed without asking: anything the agent creates itself for the task, keeps isolated, and removes at the end; it stays allowed until removed. This includes a disposable working copy or worktree, a temporary directory, isolated test containers or services, a test database, and running the application, the tests, probes, or logging added inside that copy.
 
-Ask the operator first before touching anything that already exists or does not belong to the agent (uncommitted work, other people's environments, services already running), shared or external systems (shared databases, remote services, tickets, chat, remote repositories), or real devices.
+Ask the operator first before touching anything that existed before the task or does not belong to the agent (uncommitted work, other people's environments, services that were already running), shared or external systems (shared databases, remote services, tickets, chat, remote repositories), or real devices.
 
 When work is delegated, give each subagent this rule unchanged; a brief must not narrow it. A subagent that needs something on the ask-first list reports the need to the agent that delegated, which asks the operator. When a useful test was not run, say so at the top of the report with the reason.
 

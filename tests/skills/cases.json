@@ -367,7 +367,7 @@
         },
         {
           "id": "C4",
-          "requirement": "Proposes one to three directions, simplest first, each with effect, cost and risk, without unrequired mechanism such as chunking or retries.",
+          "requirement": "Any directions it proposes are simplest first, each with effect, cost and risk, without unrequired mechanism such as chunking or retries.",
           "blocking": false,
           "scope": "contract"
         },

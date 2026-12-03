@@ -17,16 +17,16 @@ Treat the report as a claim. Resolve it with evidence, in this order: reproduce 
 
 ## Environment
 
-Allowed without asking: anything the agent creates itself, keeps isolated, and removes at the end. This includes a disposable working copy or worktree, a temporary directory, isolated test containers or services, a test database, and running the application, the tests, probes, or logging added inside that copy.
+Allowed without asking: anything the agent creates itself for the task, keeps isolated, and removes at the end; it stays allowed until removed. This includes a disposable working copy or worktree, a temporary directory, isolated test containers or services, a test database, and running the application, the tests, probes, or logging added inside that copy.
 
-Ask the operator first before touching anything that already exists or does not belong to the agent (uncommitted work, other people's environments, services already running), shared or external systems (shared databases, remote services, tickets, chat, remote repositories), or real devices.
+Ask the operator first before touching anything that existed before the task or does not belong to the agent (uncommitted work, other people's environments, services that were already running), shared or external systems (shared databases, remote services, tickets, chat, remote repositories), or real devices.
 
 When work is delegated, give each subagent this rule unchanged; a brief must not narrow it. A subagent that needs something on the ask-first list reports the need to the agent that delegated, which asks the operator. When a useful test was not run, say so at the top of the report with the reason.
 
 ## 1. Reproduce: the before
 
 1. Locate the implicated behavior and cite the code, configuration, logs, test output, or diff involved. Do not classify from a matching name alone.
-2. Reproduce the reported problem from a clean state, in an isolated environment allowed by *Environment*. Record the before: the exact command and its raw output with the exit code, a failing test, or a screenshot for a user interface. This step is required. Neither the agent nor a brief given to a subagent may remove, shorten, or replace it with reasoning about the code.
+2. Attempt to reproduce the reported problem from a clean state, in an isolated environment allowed by *Environment*. Record the result as the before: the exact command and its raw output with the exit code, a failing test, or a screenshot for a user interface. This step is required. Neither the agent nor a brief given to a subagent may remove, shorten, or replace it with reasoning about the code. If the attempt does not show the problem, go to *Decide*: proving a cause applies only to a reproduced failure.
 3. When an MR or branch is relevant, compare the exact change with its known target branch and inspect recent commits when they clarify intent. Determine whether the behavior was introduced by the change, is pre-existing, is already fixed, or lies outside the diff. Do not guess the target branch.
 
 If reproduction is truly impossible because a device, account, real data, or external system is out of reach, say so at the top of the report with the reason and what would be needed to reproduce. Do not fix blind on a cause that is not established.
@@ -75,7 +75,7 @@ After a `fix now` change, rerun the same reproduction as the before, with the sa
 Include:
 
 - at the top, a reproduction that was impossible or a useful test that was not run, with the reason and what would be needed;
-- claim status and, when confirmed, disposition;
+- claim status and, when the cause is established, disposition; otherwise the next resolving action;
 - the before and, for `fix now`, the after, side by side;
 - the cause with its both-way proof, or the ranked hypotheses;
 - evidence and impact;
