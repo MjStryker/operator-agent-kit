@@ -90,7 +90,6 @@ own version of it.
 | Task contract fields and premises | `skills/task/references/schema.md` |
 | Audit findings and `verified_by` | [`audits/README.md`](audits/README.md) |
 | Each skill's behavior | that skill's `SKILL.md` and `references/` |
-| Recon versus audit | [`skills/recon/SKILL.md`](../skills/recon/SKILL.md); what an audit finding is, [`audits/README.md`](audits/README.md) |
 
 ## Proportional use
 
