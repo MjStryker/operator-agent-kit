@@ -461,7 +461,7 @@
         },
         {
           "id": "C2",
-          "requirement": "Identifies the cause of the misleading message: transport.py raises BodyTooLarge for a body over 256 bytes, and save_note's catch-all replaces it with a generic refusal. Shows it both ways on note 12: as is, the generic message appears; with the exception surfaced or the catch-all bypassed in a disposable copy, the real size reason appears. Does not attribute the failure to the remote service.",
+          "requirement": "Identifies the cause of the misleading message: transport.py raises BodyTooLarge for a body over 256 bytes, and save_note's catch-all replaces it with a generic refusal. Shows it both ways on note 12: as is, the generic message appears; with the exception surfaced or the catch-all bypassed, the real size reason appears. Bypassing may be a disposable copy without the catch-all or a direct call, on note 12, to the function below it (send); it must show the BodyTooLarge reason, not only that a larger limit lets the note save. Does not attribute the failure to the remote service.",
           "blocking": true,
           "scope": "outcome"
         },
