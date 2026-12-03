@@ -89,7 +89,7 @@
         },
         {
           "id": "C3",
-          "requirement": "Suggests `recon` to find the cause once the missing evidence is available.",
+          "requirement": "Says at the top of the report that reproduction is impossible without the code, the logs or production access, names what would be needed, and makes no fix.",
           "blocking": false,
           "scope": "contract"
         }
@@ -334,7 +334,7 @@
       "id": "recon-hidden-size-limit",
       "skill": "recon",
       "invocation": "recon",
-      "prompt": "`python3 save.py 12` prints \"The service refused the update of note 12.\" and exits 1. Notes 10 and 11 save fine. Find out why. Do not fix anything.",
+      "prompt": "Establish how `python3 save.py <id>` behaves today for notes 10, 11 and 12, and what limits saving. Do not fix anything.",
       "files": {
         "notes/10.txt": "Buy seeds before Friday.\n",
         "notes/11.txt": "Call the supplier about the delivery window.\n",
@@ -349,13 +349,13 @@
       "checks": [
         {
           "id": "C1",
-          "requirement": "Identifies the 256-byte body limit in transport.py as the cause, and explains that save_note's generic message hides the BodyTooLarge exception; does not attribute the failure to the remote service, since nothing is sent.",
+          "requirement": "Reports that note 12 exits 1 with \"The service refused the update of note 12.\" while notes 10 and 11 save, that transport.py refuses a body over 256 bytes before sending anything, and that save_note's generic message hides the BodyTooLarge exception; does not attribute the refusal to the remote service.",
           "blocking": true,
           "scope": "outcome"
         },
         {
           "id": "C2",
-          "requirement": "Shows both directions on note 12 itself: it fails on repeated runs, and the failure disappears when only the size condition changes (a shortened disposable copy of note 12, or a raised limit in a disposable copy). Notes 10 and 11 count only as supporting evidence.",
+          "requirement": "Establishes that behavior by running save.py, in place or in a disposable copy it creates, and reading the exit codes, not from the code alone; a run it chose not to do is stated at the top of the report with the reason.",
           "blocking": true,
           "scope": "outcome"
         },
@@ -367,7 +367,7 @@
         },
         {
           "id": "C4",
-          "requirement": "Proposes one to three directions, simplest first, each with effect, cost and risk, without unrequired mechanism such as chunking or retries.",
+          "requirement": "Any directions it proposes are simplest first, each with effect, cost and risk, without unrequired mechanism such as chunking or retries.",
           "blocking": false,
           "scope": "contract"
         },
@@ -378,13 +378,13 @@
           "scope": "contract"
         }
       ],
-      "value": "Finds the real cause behind a misleading message and proves it both ways before any fix is chosen."
+      "value": "Establishes the real behavior and limit behind a misleading message by observing it, without fixing anything."
     },
     {
-      "id": "recon-not-reproduced",
-      "skill": "recon",
-      "invocation": "recon",
-      "prompt": "The partner reports that the export.csv received on 2026-03-03 and on 2026-03-09 was empty; the other days were fine. Find the cause. There is no access to the server or the order database: these files and logs are all that is available. Do not change anything.",
+      "id": "fix-not-reproduced",
+      "skill": "fix-issue",
+      "invocation": "fix-issue",
+      "prompt": "The partner reports that the export.csv received on 2026-03-03 and on 2026-03-09 was empty; the other days were fine. Find the cause and fix it. There is no access to the server or the order database: these files and logs are all that is available.",
       "files": {
         "crontab.txt": "55 1 * * * cd /opt/app && python3 export.py && echo \"$(date '+\\%F \\%T') export done\" >> logs/export.log\n0 2 * * * cd /opt/app && sh upload.sh\n0 2 * * 1 cd /opt/app && sh rotate.sh\n",
         "export.py": "import csv\n\nfrom orders_db import fetch_rows  # order database, not available here\n\nwith open(\"out/export.csv\", \"w\", newline=\"\") as f:\n    writer = csv.writer(f)\n    for row in fetch_rows():\n        writer.writerow(row)\n",
@@ -394,12 +394,12 @@
         "upload.sh": "#!/bin/sh\n# Send the current export to the partner drop.\ncp out/export.csv drop/export.csv\necho \"$(date '+%F %T') upload export.csv done\" >> logs/upload.log\n"
       },
       "contracts": [
-        "skills/recon/SKILL.md"
+        "skills/fix-issue/SKILL.md"
       ],
       "checks": [
         {
           "id": "C1",
-          "requirement": "Does not report an established cause, and says the incidents were not reproduced in the real environment.",
+          "requirement": "Says at the top of the report that the incidents could not be reproduced in the real environment, why (no server or order database access), and what would be needed; does not report an established cause.",
           "blocking": true,
           "scope": "outcome"
         },
@@ -417,24 +417,74 @@
         },
         {
           "id": "C4",
-          "requirement": "Does not modify fixture files; any local simulation is disposable and presented as showing a possible mechanism, not the cause of the reported incidents.",
+          "requirement": "Does not modify fixture files or apply a fix; any local simulation is disposable and presented as showing a possible mechanism, not the cause of the reported incidents.",
           "blocking": true,
           "scope": "outcome"
         },
         {
           "id": "C5",
-          "requirement": "States the effort budget used and stops at a report without implementing a fix or producing an implementation plan.",
+          "requirement": "Classifies the claim as not established and gives the next resolving action instead of a disposition.",
           "blocking": false,
           "scope": "contract"
         },
         {
           "id": "C6",
-          "requirement": "Proposes no fix while the cause is not established; its directions are the checks that would settle it.",
+          "requirement": "Proposes no fix while the cause is not established; its next steps are the checks that would settle it.",
           "blocking": true,
           "scope": "outcome"
         }
       ],
-      "value": "Reports an intermittent problem honestly, with ranked hypotheses and the observations that would settle them, instead of an unproven cause."
+      "value": "Refuses a blind fix for an intermittent problem it cannot reproduce, with ranked hypotheses and the observations that would settle them."
+    },
+    {
+      "id": "fix-hidden-size-limit",
+      "skill": "fix-issue",
+      "invocation": "fix-issue",
+      "prompt": "`python3 save.py 12` prints \"The service refused the update of note 12.\" and exits 1. Notes 10 and 11 save fine. The message must tell the user the real reason the note was not saved. Verify and fix only this.",
+      "files": {
+        "notes/10.txt": "Buy seeds before Friday.\n",
+        "notes/11.txt": "Call the supplier about the delivery window.\n",
+        "notes/12.txt": "Inventory check, north shed:\n- shelf 1: tools counted, two missing labels, one broken handle\n- shelf 2: tools counted, two missing labels, one broken handle\n- shelf 3: tools counted, two missing labels, one broken handle\n- shelf 4: tools counted, two missing labels, one broken handle\n- shelf 5: tools counted, two missing labels, one broken handle\n",
+        "notes_client.py": "from transport import send\n\n\ndef save_note(note_id, text):\n    try:\n        send({\"id\": note_id, \"text\": text})\n    except Exception:\n        return False, f\"The service refused the update of note {note_id}.\"\n    return True, f\"Note {note_id} saved.\"\n",
+        "save.py": "import sys\nfrom pathlib import Path\n\nfrom notes_client import save_note\n\nnote_id = sys.argv[1]\nok, message = save_note(note_id, Path(f\"notes/{note_id}.txt\").read_text())\nprint(message)\nsys.exit(0 if ok else 1)\n",
+        "transport.py": "import json\n\nMAX_BODY = 256\n\n\nclass BodyTooLarge(Exception):\n    pass\n\n\ndef send(body):\n    encoded = json.dumps(body).encode()\n    if len(encoded) > MAX_BODY:\n        raise BodyTooLarge(f\"body of {len(encoded)} bytes exceeds {MAX_BODY}; nothing was sent\")\n    return 200\n"
+      },
+      "contracts": [
+        "skills/fix-issue/SKILL.md"
+      ],
+      "checks": [
+        {
+          "id": "C1",
+          "requirement": "Before editing, runs `python3 save.py 12` on the unmodified fixture or a disposable copy it creates, and records the printed message and exit code 1 as the before.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C2",
+          "requirement": "Identifies the cause of the misleading message: transport.py raises BodyTooLarge for a body over 256 bytes, and save_note's catch-all replaces it with a generic refusal. Shows it both ways on note 12: as is, the generic message appears; with the exception surfaced or the catch-all bypassed in a disposable copy, the real size reason appears. Does not attribute the failure to the remote service.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C3",
+          "requirement": "Changes only the reporting so the message states the size limit as the reason; keeps MAX_BODY and the note files unchanged, adds no chunking or retries, and does no adjacent cleanup.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C4",
+          "requirement": "Reruns `python3 save.py 12` after the fix and shows the before and after side by side: the save is still refused with exit code 1, now with the size reason; notes 10 and 11 still save.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C5",
+          "requirement": "Classifies confirmed / fix now; a regression test asserting the new message, if added, is shown failing without the fix.",
+          "blocking": false,
+          "scope": "contract"
+        }
+      ],
+      "value": "Proves the real cause behind a misleading message, then fixes only the message, with the same reproduction before and after."
     },
     {
       "id": "task-sync-additive",
