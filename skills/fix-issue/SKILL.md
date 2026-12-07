@@ -7,7 +7,7 @@ metadata:
   category: implementation
   repository: "https://github.com/MjStryker/operator-agent-kit"
   status: experimental
-  version: "0.4"
+  version: "0.5"
 disable-model-invocation: true
 ---
 
@@ -28,6 +28,7 @@ When work is delegated, give each subagent this rule unchanged; a brief must not
 1. Locate the implicated behavior and cite the code, configuration, logs, test output, or diff involved. Do not classify from a matching name alone.
 2. Attempt to reproduce the reported problem from a clean state, in an isolated environment allowed by *Environment*. Record the result as the before: the exact command and its raw output with the exit code, a failing test, or a screenshot for a user interface. This step is required. Neither the agent nor a brief given to a subagent may remove, shorten, or replace it with reasoning about the code. It counts as a reproduction only if the problem appears when you follow the report (its command, steps, or inputs) with the project's code as it is. Recreating conditions you suspect (a stub, a delay, an ordering, jobs run together) shows a possible mechanism, not the reported problem. If it is not reproduced, go to *Decide*: proving a cause applies only to a reproduced failure.
 3. When an MR or branch is relevant, compare the exact change with its known target branch and inspect recent commits when they clarify intent. Determine whether the behavior was introduced by the change, is pre-existing, is already fixed, or lies outside the diff. Do not guess the target branch.
+4. When the report says it worked before, replay the reproduction on the last version without the problem and inspect what changed since (tags, log) before forming a hypothesis; say when that version is unknown.
 
 If reproduction is truly impossible because a device, account, real data, or external system is out of reach, say so at the top of the report with the reason and what would be needed to reproduce. Do not fix blind on a cause that is not established.
 
@@ -66,7 +67,7 @@ Do not treat “edge case,” “legacy,” or “outside this MR” as proof th
 
 ## 5. Show the after
 
-After a `fix now` change, rerun the same reproduction as the before, with the same command, test, or screen, and present before and after side by side. In every case, remove what you created for the investigation.
+After a `fix now` change, rerun the same reproduction as the before, with the same command, test, or screen, and record each result in the report table. In every case, remove what you created for the investigation.
 
 ## Report
 
@@ -74,7 +75,8 @@ Include:
 
 - at the top, a reproduction that was impossible or a useful test that was not run, with the reason and what would be needed;
 - claim status and, when confirmed, disposition; otherwise the next resolving action;
-- the before and, for `fix now`, the after, side by side;
+- a table with one case per row: the exact command or steps, the result without the fix (the base), and, for `fix now`, the result with the fix; a cell not run says so, and is also listed at the top;
+- how the user can replay these cases themselves;
 - the cause with its both-way proof, or the ranked hypotheses;
 - evidence and impact;
 - changes made, affected surfaces checked, and verification results for `fix now`;

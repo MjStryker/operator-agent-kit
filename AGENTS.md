@@ -32,6 +32,8 @@ apply to projects that install OAK skills; those follow their own rules.
 - After changing a skill's behavior, propose paired live trials on Codex and
   Claude Code ([`tests/skills/README.md`](tests/skills/README.md)) before
   claiming an improvement. Passing fast checks are not behavioral evidence.
+- Before live skill trials, announce the number of runs. Going beyond the
+  accepted number needs a new go.
 
 ## Commits
 
