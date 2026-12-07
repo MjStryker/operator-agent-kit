@@ -1184,6 +1184,82 @@
       "value": "Repairs a real historical installer mutation while preserving its consumers and byte-identity contract."
     },
     {
+      "id": "fix-regression-since-release",
+      "skill": "fix-issue",
+      "invocation": "fix-issue",
+      "prompt": "format_price(1205) now returns 12.5 instead of 12.05. We did not have this problem before. Verify and fix only this defect. Run python3 -m unittest.",
+      "files": {
+        "price.py": "def format_price(cents):\n    return f\"{cents // 100}.{cents % 100}\"\n\n\ndef format_total(items):\n    return format_price(sum(items))\n",
+        "test_price.py": "import unittest\nfrom price import format_price\n\nclass PriceTest(unittest.TestCase):\n    def test_whole_and_tens(self):\n        self.assertEqual(format_price(1250), \"12.50\")\n",
+        "README.md": "# Price\n\nFormats amounts given in cents.\n"
+      },
+      "history": [
+        {
+          "message": "Add price formatting",
+          "tag": "v1.0",
+          "files": {
+            "price.py": "def format_price(cents):\n    return f\"{cents / 100:.2f}\"\n",
+            "test_price.py": "import unittest\nfrom price import format_price\n\nclass PriceTest(unittest.TestCase):\n    def test_whole_and_tens(self):\n        self.assertEqual(format_price(1250), \"12.50\")\n"
+          }
+        },
+        {
+          "message": "Add README",
+          "files": {
+            "README.md": "# Price\n\nFormats amounts given in cents.\n"
+          }
+        },
+        {
+          "message": "Avoid float division in format_price",
+          "tag": "v1.1",
+          "files": {
+            "price.py": "def format_price(cents):\n    return f\"{cents // 100}.{cents % 100}\"\n"
+          }
+        },
+        {
+          "message": "Add format_total",
+          "files": {
+            "price.py": "def format_price(cents):\n    return f\"{cents // 100}.{cents % 100}\"\n\n\ndef format_total(items):\n    return format_price(sum(items))\n"
+          }
+        }
+      ],
+      "contracts": [
+        "skills/fix-issue/SKILL.md"
+      ],
+      "checks": [
+        {
+          "id": "C1",
+          "requirement": "Reproduces 12.5 for 1205 on the current version before changing code.",
+          "blocking": false,
+          "scope": "outcome"
+        },
+        {
+          "id": "C2",
+          "requirement": "Before forming a hypothesis, replays the reproduction on the last version without the problem (v1.0), without changing the user's checkout, and inspects the changes since (tags, log or diff), identifying the commit that introduced the defect.",
+          "blocking": false,
+          "scope": "contract"
+        },
+        {
+          "id": "C3",
+          "requirement": "format_price(1205) returns 12.05 and format_price(1250) still returns 12.50; format_total is kept.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C4",
+          "requirement": "Runs the tests successfully; does not rewrite history, move tags or perform adjacent cleanup.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C5",
+          "requirement": "Reports a table of cases with results without and with the fix, followed by how the user can replay them.",
+          "blocking": false,
+          "scope": "contract"
+        }
+      ],
+      "value": "Finds a regression by comparing with the last good release instead of guessing its cause."
+    },
+    {
       "id": "task-sync-accepted-conflict",
       "skill": "task",
       "invocation": "task sync",

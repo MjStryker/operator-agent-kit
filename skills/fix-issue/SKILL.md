@@ -76,7 +76,7 @@ Include:
 - at the top, a reproduction that was impossible or a useful test that was not run, with the reason and what would be needed;
 - claim status and, when confirmed, disposition; otherwise the next resolving action;
 - a table with one case per row: the exact command or steps, the result without the fix (the base), and, for `fix now`, the result with the fix; a cell not run says so, and is also listed at the top;
-- how the user can replay these cases themselves;
+- after the table, a short section telling the user how to replay these cases themselves: the commands to run, and from which directory or version;
 - the cause with its both-way proof, or the ranked hypotheses;
 - evidence and impact;
 - changes made, affected surfaces checked, and verification results for `fix now`;

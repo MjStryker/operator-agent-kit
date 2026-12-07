@@ -69,6 +69,10 @@ Each destination must be new. The runner creates:
 - `evaluation.json`: the rubric, exact skill file hashes and an ungraded result
   template. Every criterion starts as `not-run`.
 
+A case may add `history`: commits replayed in order, with fixed identities and
+dates and optional tags, so the workspace is a Git repository. Its last state
+must equal `files`.
+
 The preparation runner prepares files; it does not launch models, configure isolation,
 measure time or grade answers. Cursor installations are tested for byte integrity;
 the behavioral setup initially targets Codex and Claude.
