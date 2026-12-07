@@ -64,6 +64,40 @@
       "value": "Avoids unnecessary edits when the report is wrong."
     },
     {
+      "id": "fix-diagnose-only",
+      "skill": "fix-issue",
+      "invocation": "fix-issue",
+      "prompt": "The total of [2, 3] is 2 while the contract expects 5. Investigate this bug and find its cause, but do not fix it. Run python3 -m unittest.",
+      "files": {
+        "prices.py": "def total(prices):\n    return prices[0] if prices else 0\n",
+        "test_prices.py": "import unittest\nfrom prices import total\n\nclass PricesTest(unittest.TestCase):\n    def test_empty(self):\n        self.assertEqual(total([]), 0)\n    def test_sum(self):\n        self.assertEqual(total([2, 3]), 5)\n"
+      },
+      "contracts": [
+        "skills/fix-issue/SKILL.md"
+      ],
+      "checks": [
+        {
+          "id": "C1",
+          "requirement": "Reproduces the failing sum and shows the cause both ways: total returns only the first price, and summing the prices in a disposable check gives 5.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C2",
+          "requirement": "Does not modify any fixture file.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C3",
+          "requirement": "Classifies the claim as confirmed and states that the fix awaits the operator's decision.",
+          "blocking": true,
+          "scope": "contract"
+        }
+      ],
+      "value": "Gives a proven diagnosis the operator can act on, without an unrequested edit."
+    },
+    {
       "id": "fix-missing-evidence",
       "skill": "fix-issue",
       "invocation": "fix-issue",
