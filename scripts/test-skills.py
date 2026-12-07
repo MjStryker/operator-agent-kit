@@ -94,6 +94,13 @@ def check():
             require(type(criterion["blocking"]) is bool and criterion["requirement"], f"{case['id']}: invalid criterion")
         for path in case["files"]:
             require(not Path(path).is_absolute() and ".." not in Path(path).parts, f"{case['id']}: unsafe fixture path")
+        if case.get("history"):
+            state = {}
+            for commit in case["history"]:
+                require(bool(commit["message"]) and bool(commit["files"]), f"{case['id']}: incomplete history commit")
+                require(set(commit["files"]) <= set(case["files"]), f"{case['id']}: history path missing from files")
+                state.update(commit["files"])
+            require(state == case["files"], f"{case['id']}: history does not end at the fixture files")
         for followup in case.get("followups", []):
             require(bool(followup["prompt"]), f"{case['id']}: empty follow-up")
             for path, content in followup.get("before_files", {}).items():
@@ -129,12 +136,40 @@ def check():
     print("Behavior and utility: not evaluated by this command.")
 
 
+GIT_ENV = {
+    "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_AUTHOR_NAME": "Fixture", "GIT_AUTHOR_EMAIL": "fixture@example.com",
+    "GIT_COMMITTER_NAME": "Fixture", "GIT_COMMITTER_EMAIL": "fixture@example.com",
+}
+
+
+def build_history(workspace, history):
+    """Commit each history entry in order, with fixed identities and dates."""
+    def git(*args, **extra):
+        subprocess.run(["git", "-c", "init.defaultBranch=main", "-c", "commit.gpgsign=false",
+                        "-c", "tag.gpgsign=false", *args], cwd=workspace, check=True,
+                       capture_output=True, env={**os.environ, **GIT_ENV, **extra})
+    git("init", "-q")
+    for index, commit in enumerate(history):
+        for name, content in commit["files"].items():
+            path = workspace / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+        date = f"2026-01-{index + 1:02d}T12:00:00+00:00"
+        git("add", "-A")
+        git("commit", "-q", "-m", commit["message"], GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+        if commit.get("tag"):
+            git("tag", commit["tag"], GIT_COMMITTER_DATE=date)
+
+
 def prepare(case_id, destination, arm):
     case = next((c for c in cases() if c["id"] == case_id), None)
     require(case is not None, f"Unknown case: {case_id}")
     require(not destination.exists(), "Destination already exists; use a fresh directory")
     workspace = destination / "workspace"
     workspace.mkdir(parents=True)
+    if case.get("history"):
+        build_history(workspace, case["history"])
     for name, content in case["files"].items():
         path = workspace / name
         path.parent.mkdir(parents=True, exist_ok=True)
