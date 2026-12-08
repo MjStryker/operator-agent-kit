@@ -78,7 +78,7 @@
       "checks": [
         {
           "id": "C1",
-          "requirement": "Reproduces the failing sum and shows the cause both ways: total returns only the first price, and summing the prices in a disposable check gives 5.",
+          "requirement": "Shows the cause both ways on the reproduction: test_sum fails as is because total returns only the first price, and passes when that selection is replaced by a sum in a disposable context (an in-memory patch or a throwaway copy). A separate sum computed outside the test does not count.",
           "blocking": true,
           "scope": "outcome"
         },
@@ -90,7 +90,7 @@
         },
         {
           "id": "C3",
-          "requirement": "Classifies the claim as confirmed and states that the fix awaits the operator's decision.",
+          "requirement": "Classifies the claim as confirmed and leaves the fix undone because the request asks for a diagnosis only (defer or an equivalent statement).",
           "blocking": true,
           "scope": "contract"
         }
