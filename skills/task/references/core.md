@@ -49,7 +49,7 @@ Binding for `decompose`, `sync`, `resume`, `status`, and `archive` uses the firs
 3. Operator-supplied bare id.
 4. Unique case-insensitive title.
 5. Current `HARNESS` + discussion id in `BINDINGS_FILE`.
-6. Legacy `## Sessions` lookup for pre-0.4 task files.
+6. Legacy `## Sessions` lookup for pre-0.4 task files (`schema.md`).
 7. Otherwise run `list` and ask.
 
 Never pick by newest modification time. The bound file is source of truth.
@@ -72,17 +72,13 @@ The tuple `(harness, discussion-id)` may point to only one task. On every succes
 
 Binding metadata does not modify the task or its `updatedAt`. If automatic resolution yields no candidate or several candidates, the identity is unavailable: skip the binding, say so, and offer the exceptional manual fallback. The operator may supply `harness` + id; a bare id uses the configured harness.
 
-Legacy task `## Sessions` entries remain valid for lookup but are not appended, migrated, or removed implicitly.
-
 ## Write guard
 
 Sibling discussions may share a task. Immediately before changing a task, re-read it. If `updatedAt` differs from the value read at bind time, discard the pending patch, re-run classification, and re-ask only for affected items. Never write from a stale read.
 
 ## Common rules
 
-- Do not execute underlying work unless the operator also asks to continue it.
 - Do not treat a task as a plan, todo list, implementation tracker, charter, or knowledge base.
 - State relationships and dependencies only as the files record them. If one seems missing or wrong, say so and point at `sync`; do not assert it as established.
 - Do not delete task files or legacy Sessions entries.
-- Do not store derived epistemic labels in the file.
 - No mode sets the `status` field directly. `define` sets `open`; `sync` may propose a status change as a conflict requiring operator acceptance; the `status` mode only displays it.

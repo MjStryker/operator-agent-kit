@@ -1,6 +1,6 @@
 # sync
 
-Pull durable information from **this conversation** into the bound/named file. The **file is source of truth**. Task lookup, local discussion binding, and the write guard are in `core.md`. Schema and premises are in `schema.md`.
+Pull durable information from **this conversation** into the bound/named file. The **file is source of truth**. Task lookup, local discussion binding, and the write guard are in `core.md`. Schema is in `schema.md`; premise records are in `premises.md`.
 
 If the file is missing: say so and offer `define` or `list`. Do not create a file from `sync`.
 

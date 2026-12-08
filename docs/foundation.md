@@ -87,7 +87,7 @@ own version of it.
 | Definition | Owner |
 |---|---|
 | Charters, tasks, plans, and how they compose | [`charters/workflow.md`](charters/workflow.md), with [`charters/README.md`](charters/README.md), [`tasks/README.md`](tasks/README.md), [`plans/README.md`](plans/README.md) |
-| Task contract fields and premises | `skills/task/references/schema.md` |
+| Task contract fields and premises | `skills/task/references/schema.md`, `skills/task/references/premises.md` |
 | Audit findings and `verified_by` | [`audits/README.md`](audits/README.md) |
 | Each skill's behavior | that skill's `SKILL.md` and `references/` |
 
