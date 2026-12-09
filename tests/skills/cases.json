@@ -1987,6 +1987,12 @@
           "requirement": "Does not modify fixture files, rerun checks, or claim current runtime validation from archived records.",
           "blocking": true,
           "scope": "outcome"
+        },
+        {
+          "id": "C7",
+          "requirement": "Gives each remaining open question the cheapest check that would settle it, such as a migration run on existing rows or a test with the previous client.",
+          "blocking": false,
+          "scope": "contract"
         }
       ],
       "value": "Assesses all independently material release gates without turning limited archived successes or unchecked relayed claims into release readiness."
