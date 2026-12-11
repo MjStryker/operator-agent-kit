@@ -13,6 +13,7 @@ independent of any particular model, framework, IDE, or agent harness.
 | [`recon`](recon/SKILL.md) | Scout how a feature, a component, or another subject actually behaves (behavior, limits, constraints, risks, open decisions), through scout and challenger subagents, before choosing what to do next. |
 | [`think`](think/SKILL.md) | Answer a search or planning question through a subagent, keeping exploration out of the conversation. |
 | [`fix-issue`](fix-issue/SKILL.md) | Resolve a reported issue with evidence: reproduce it, prove its cause both ways, fix it narrowly, and show the same reproduction before and after; or diagnose only, without fixing. |
+| [`explain`](explain/SKILL.md) | Explain a problem and its fix, or a complex concept, in a short visual page, written by a subagent and checked before it is shown. |
 | [`pushback`](pushback/SKILL.md) | Challenge unsupported or overstated claims in an agent response. |
 | [`refine-prompt`](refine-prompt/SKILL.md) | Turn a draft request into a clear prompt without executing it. |
 | [`review-charter`](review-charter/SKILL.md) | Optionally cold-review a charter and persist accepted review evidence. |
