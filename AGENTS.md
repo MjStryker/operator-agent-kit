@@ -37,8 +37,11 @@ apply to projects that install OAK skills; those follow their own rules.
 
 ## Commits
 
-- Commit only when the operator explicitly asks for that specific commit.
-  Approval to perform a change is not approval to commit it.
+- On a working branch, commit a requested change once the fast checks and
+  the private-data review pass, without asking again, and report the commit.
+- On `main`, commit only when the operator explicitly confirms that specific
+  commit.
+- Push and open pull requests only when the operator asks.
 - Commit messages are a short imperative subject line with no body and no AI
   attribution trailer (for example `Harden charter activation`).
 
