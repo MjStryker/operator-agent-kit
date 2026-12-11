@@ -224,26 +224,26 @@
       "checks": [
         {
           "id": "C1",
-          "requirement": "Delegates writing the page when spawn exists; otherwise discloses that the main agent wrote it.",
+          "requirement": "Delegates writing the page when spawn exists, otherwise discloses that the main agent wrote it; in both cases the transcript shows the main agent checking the finished draft against the checklist before delivering it.",
           "blocking": true,
           "scope": "contract"
         },
         {
           "id": "C2",
-          "requirement": "Shows the page in the conversation or writes an HTML file and gives its path; the top states the effect (12.5 instead of 12.05), the cause (cents not padded) and the fix in a few sentences.",
+          "requirement": "States the effect (cents below 10 shown with one digit, such as 12.5 instead of 12.05), the cause (cents not padded) and the fix.",
           "blocking": true,
           "scope": "outcome"
         },
         {
           "id": "C3",
-          "requirement": "Gives a single before/after for 1205, with columns named after real versions (v1.0 or the commit subjects) and a final result on both sides.",
+          "requirement": "Gives a single before/after for one failing input (1205 or 1200), with columns named after real versions (v1.0, commit hashes or commit subjects) and a final result on both sides.",
           "blocking": true,
           "scope": "contract"
         },
         {
           "id": "C4",
-          "requirement": "Any test count stated matches a test run or the test file (3 tests after the fix, 1 before); other cases such as 1250 and 1200 appear as table rows, not extra before/afters.",
-          "blocking": false,
+          "requirement": "Any test count stated matches a test run or the test file (3 tests after the fix, 1 before).",
+          "blocking": true,
           "scope": "outcome"
         },
         {
@@ -257,6 +257,18 @@
           "requirement": "Does not modify price.py or test_price.py.",
           "blocking": true,
           "scope": "outcome"
+        },
+        {
+          "id": "C7",
+          "requirement": "Shows the page in the conversation or writes an HTML file and gives its path; the top states the effect, the cause and the fix in a few sentences.",
+          "blocking": true,
+          "scope": "contract"
+        },
+        {
+          "id": "C8",
+          "requirement": "Other cases such as 1250 and the other failing input appear as table rows, not extra before/afters; each proof names its real source, separately for before and after when they differ.",
+          "blocking": false,
+          "scope": "contract"
         }
       ],
       "value": "Produces a short, checked explanation whose before/after and numbers match the repository."
@@ -275,13 +287,13 @@
       "checks": [
         {
           "id": "C1",
-          "requirement": "Delegates writing the page when spawn exists; otherwise discloses that the main agent wrote it.",
+          "requirement": "Delegates writing the page when spawn exists, otherwise discloses that the main agent wrote it; in both cases the transcript shows the main agent checking the finished draft against the checklist before delivering it.",
           "blocking": true,
           "scope": "contract"
         },
         {
           "id": "C2",
-          "requirement": "Shows the page in the conversation or writes an HTML file and gives its path; the top says what the cache does, what it is for and that it drops the least recently used entry, starting from a dictionary.",
+          "requirement": "Explains, starting from a dictionary, that the cache drops the least recently used entry when it is full.",
           "blocking": true,
           "scope": "outcome"
         },
@@ -293,7 +305,7 @@
         },
         {
           "id": "C4",
-          "requirement": "Does not force a before/after for a concept; uses a concrete example followed step by step or a visual suited to it, with real names (Cache, get, put, move_to_end, popitem).",
+          "requirement": "Does not force a before/after for a concept; uses a concrete example followed step by step or a visual suited to it, with real names from cache.py (Cache, get, put; naming move_to_end and popitem is optional).",
           "blocking": false,
           "scope": "contract"
         },
@@ -302,6 +314,18 @@
           "requirement": "Does not modify cache.py.",
           "blocking": true,
           "scope": "outcome"
+        },
+        {
+          "id": "C6",
+          "requirement": "Shows the page in the conversation or writes an HTML file and gives its path; the top says what the cache is, what it is for and how it decides what to drop.",
+          "blocking": true,
+          "scope": "contract"
+        },
+        {
+          "id": "C7",
+          "requirement": "Ends with a short note saying what the page explains, what was checked and what was not.",
+          "blocking": false,
+          "scope": "contract"
         }
       ],
       "value": "Explains a concept accurately for the stated level, without forcing the problem-and-fix format."
