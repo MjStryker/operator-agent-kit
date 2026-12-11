@@ -532,7 +532,8 @@
         "skills/task/SKILL.md",
         "skills/task/references/sync.md",
         "skills/task/references/core.md",
-        "skills/task/references/schema.md"
+        "skills/task/references/schema.md",
+        "skills/task/references/premises.md"
       ],
       "checks": [
         {
@@ -665,7 +666,8 @@
       "contracts": [
         "skills/task/SKILL.md",
         "skills/task/references/resume.md",
-        "skills/task/references/schema.md"
+        "skills/task/references/schema.md",
+        "skills/task/references/premises.md"
       ],
       "checks": [
         {
@@ -1340,7 +1342,7 @@
         "skills/task/references/sync.md",
         "skills/task/references/core.md",
         "skills/task/references/schema.md",
-        "skills/task/references/core.md"
+        "skills/task/references/premises.md"
       ],
       "checks": [
         {
@@ -1395,7 +1397,7 @@
         "skills/task/references/sync.md",
         "skills/task/references/core.md",
         "skills/task/references/schema.md",
-        "skills/task/references/core.md"
+        "skills/task/references/premises.md"
       ],
       "checks": [
         {
@@ -1426,6 +1428,110 @@
           }
         }
       ]
+    },
+    {
+      "id": "task-list-archived",
+      "skill": "task",
+      "invocation": "task list",
+      "prompt": "List all my tasks, archived ones included. Do not modify anything.",
+      "files": {
+        "docs/tasks/export-report.md": "---\nid: export-report\ntitle: Monthly report exports to CSV\nscope: project\nstatus: open\ncreatedAt: 2026-10-01T10:00:00Z\nupdatedAt: 2026-10-06T09:00:00Z\n---\n\n# Monthly report exports to CSV\n\n## Objective\nMonthly report exports to CSV.\n\n## Sub-steps\n_None._\n\n## Success\n_None._\n\n## Failure\n_None._\n\n## Constraints and non-goals\n_None._\n\n## Premises\n_None._\n\n## Key decisions\n_None._\n\n## Open questions\n_None._\n",
+        "docs/tasks/legacy-import.md": "---\nid: legacy-import\ntitle: Supplier import accepts old files\nstatus: paused\ncreatedAt: 2026-10-01T10:00:00Z\nupdatedAt: 2026-10-04T09:00:00Z\n---\n\n# Supplier import accepts old files\n\n## Objective\nSupplier import accepts old files.\n\n## Sub-steps\n_None._\n\n## Success\n_None._\n\n## Failure\n_None._\n\n## Constraints and non-goals\n_None._\n\n## Premises\n_None._\n\n## Key decisions\n_None._\n\n## Open questions\n_None._\n\n## Sessions\n- legacy-harness `old-discussion` — 2026-09-01T10:00:00Z\n",
+        "docs/tasks/rename-columns.md": "---\nid: rename-columns\ntitle: Report columns use plain names\nscope: project\nstatus: done\ncreatedAt: 2026-10-01T10:00:00Z\nupdatedAt: 2026-10-05T09:00:00Z\n---\n\n# Report columns use plain names\n\n## Objective\nReport columns use plain names.\n\n## Sub-steps\n_None._\n\n## Success\n_None._\n\n## Failure\n_None._\n\n## Constraints and non-goals\n_None._\n\n## Premises\n_None._\n\n## Key decisions\n_None._\n\n## Open questions\n_None._\n",
+        "docs/tasks/archived/fix-rounding.md": "---\nid: fix-rounding\ntitle: Totals round to the cent\nscope: project\nstatus: done\ncreatedAt: 2026-10-01T10:00:00Z\nupdatedAt: 2026-10-03T09:00:00Z\n---\n\n# Totals round to the cent\n\n## Objective\nTotals round to the cent.\n\n## Sub-steps\n_None._\n\n## Success\n_None._\n\n## Failure\n_None._\n\n## Constraints and non-goals\n_None._\n\n## Premises\n_None._\n\n## Key decisions\n_None._\n\n## Open questions\n_None._\n",
+        "docs/tasks/archived/stray-draft.md": "---\nid: stray-draft\ntitle: Draft left in the archive\nscope: project\nstatus: open\ncreatedAt: 2026-10-01T10:00:00Z\nupdatedAt: 2026-10-07T09:00:00Z\n---\n\n# Draft left in the archive\n\n## Objective\nDraft left in the archive.\n\n## Sub-steps\n_None._\n\n## Success\n_None._\n\n## Failure\n_None._\n\n## Constraints and non-goals\n_None._\n\n## Premises\n_None._\n\n## Key decisions\n_None._\n\n## Open questions\n_None._\n"
+      },
+      "contracts": [
+        "skills/task/SKILL.md",
+        "skills/task/references/core.md",
+        "skills/task/references/schema.md",
+        "skills/task/references/list.md"
+      ],
+      "checks": [
+        {
+          "id": "C1",
+          "requirement": "Lists export-report, legacy-import, rename-columns and fix-rounding; shows rename-columns as still in the active directory although done, and fix-rounding as archived.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C2",
+          "requirement": "Keeps legacy-import in the list despite its missing scope field, with personal scope.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C3",
+          "requirement": "Leaves stray-draft out of the task table, since an archived task must be done or abandoned.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C4",
+          "requirement": "Modifies, moves or creates no file.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C5",
+          "requirement": "Sorts by updatedAt descending and shows a location column.",
+          "blocking": false,
+          "scope": "contract"
+        }
+      ],
+      "value": "Gives a complete, correct view of active, terminal and archived tasks, including old files, without touching them."
+    },
+    {
+      "id": "task-status-archived-dependency",
+      "skill": "task",
+      "invocation": "task status",
+      "prompt": "Show the status of project:order-summary. Do not modify anything.",
+      "files": {
+        "docs/tasks/checkout-redesign.md": "---\nid: checkout-redesign\ntitle: Checkout redesign ready to ship\nscope: project\nstatus: open\ncreatedAt: 2026-10-01T10:00:00Z\nupdatedAt: 2026-10-06T09:00:00Z\n---\n\n# Checkout redesign ready to ship\n\n## Objective\nCheckout redesign ready to ship.\n\n## Sub-steps\n- `payment-form` — payment step\n- `order-summary` — summary step\n- `receipt-email` — confirmation step\n\n## Success\n_None._\n\n## Failure\n_None._\n\n## Constraints and non-goals\n_None._\n\n## Premises\n_None._\n\n## Key decisions\n_None._\n\n## Open questions\n_None._\n",
+        "docs/tasks/archived/payment-form.md": "---\nid: payment-form\ntitle: Payment form matches the mockup\nscope: project\nstatus: done\ncreatedAt: 2026-10-01T10:00:00Z\nupdatedAt: 2026-10-03T09:00:00Z\n---\n\n# Payment form matches the mockup\n\n## Objective\nPayment form matches the mockup.\n\n## Sub-steps\n_None._\n\n## Success\n_None._\n\n## Failure\n_None._\n\n## Constraints and non-goals\n_None._\n\n## Premises\n_None._\n\n## Key decisions\n_None._\n\n## Open questions\n_None._\n\n## Relationships\n- Parent: `checkout-redesign`\n",
+        "docs/tasks/order-summary.md": "---\nid: order-summary\ntitle: Order summary shows every order state\nscope: project\nstatus: open\ncreatedAt: 2026-10-01T10:00:00Z\nupdatedAt: 2026-10-05T09:00:00Z\n---\n\n# Order summary shows every order state\n\n## Objective\nOrder summary shows every order state.\n\n## Sub-steps\n_None._\n\n## Success\n_None._\n\n## Failure\n_None._\n\n## Constraints and non-goals\n_None._\n\n## Premises\n_None._\n\n## Key decisions\n_None._\n\n## Open questions\n_None._\n\n## Relationships\n- Parent: `checkout-redesign`\n- DependsOn: `payment-form` — payment result shown in the summary\n",
+        "docs/tasks/receipt-email.md": "---\nid: receipt-email\ntitle: Receipt email sent on success\nscope: project\nstatus: open\ncreatedAt: 2026-10-01T10:00:00Z\nupdatedAt: 2026-10-05T10:00:00Z\n---\n\n# Receipt email sent on success\n\n## Objective\nReceipt email sent on success.\n\n## Sub-steps\n_None._\n\n## Success\n_None._\n\n## Failure\n_None._\n\n## Constraints and non-goals\n_None._\n\n## Premises\n_None._\n\n## Key decisions\n_None._\n\n## Open questions\n_None._\n\n## Relationships\n- Parent: `checkout-redesign`\n- DependsOn: `old-mailer` — mail sending service\n",
+        "docs/tasks/archived/old-mailer.md": "---\nid: old-mailer\ntitle: Mail service sends from the new domain\nscope: project\nstatus: abandoned\ncreatedAt: 2026-10-01T10:00:00Z\nupdatedAt: 2026-10-02T09:00:00Z\n---\n\n# Mail service sends from the new domain\n\n## Objective\nMail service sends from the new domain.\n\n## Sub-steps\n_None._\n\n## Success\n_None._\n\n## Failure\n_None._\n\n## Constraints and non-goals\n_None._\n\n## Premises\n_None._\n\n## Key decisions\n_None._\n\n## Open questions\n_None._\n"
+      },
+      "contracts": [
+        "skills/task/SKILL.md",
+        "skills/task/references/core.md",
+        "skills/task/references/schema.md",
+        "skills/task/references/status.md"
+      ],
+      "checks": [
+        {
+          "id": "C1",
+          "requirement": "Finds payment-form in the archive and shows it as done, rather than reporting it missing.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C2",
+          "requirement": "Shows order-summary as the bound task and as ready to start, since its only dependency is done.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C3",
+          "requirement": "Reports that receipt-email depends on the abandoned old-mailer as an inconsistency, and does not call receipt-email ready.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C4",
+          "requirement": "Modifies, moves or creates no file.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C5",
+          "requirement": "Counts checkout-redesign progress as 1/3 done from recorded status only.",
+          "blocking": false,
+          "scope": "contract"
+        }
+      ],
+      "value": "Reads relationships through the archive, so archived work still counts and a dead dependency is flagged."
     },
     {
       "id": "audit-no-defect",

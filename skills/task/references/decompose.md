@@ -2,7 +2,7 @@
 
 Turn one bound task objective into a minimal set of independently verifiable child objectives. This is operator-triggered only. Do not score task complexity, auto-invoke this mode, or recursively decompose children.
 
-`decompose` creates objective contracts, not an implementation checklist. Do not perform the underlying work unless the same operator message also asks to continue after the files are accepted.
+`decompose` creates objective contracts, not an implementation checklist.
 
 ## Entry
 
