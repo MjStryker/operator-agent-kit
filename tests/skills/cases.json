@@ -193,6 +193,120 @@
       "value": "Routes a small bug without imposing a larger workflow."
     },
     {
+      "id": "explain-fix-before-after",
+      "skill": "explain",
+      "invocation": "explain",
+      "prompt": "Explain the problem fixed by the last commit and how the fix works. Do not modify the code.",
+      "files": {
+        "price.py": "def format_price(cents):\n    return f\"{cents // 100}.{cents % 100:02d}\"\n",
+        "test_price.py": "import unittest\nfrom price import format_price\n\nclass PriceTest(unittest.TestCase):\n    def test_whole_and_tens(self):\n        self.assertEqual(format_price(1250), \"12.50\")\n\n    def test_single_digit_cents(self):\n        self.assertEqual(format_price(1205), \"12.05\")\n\n    def test_zero_cents(self):\n        self.assertEqual(format_price(1200), \"12.00\")\n"
+      },
+      "history": [
+        {
+          "message": "Add price formatting",
+          "tag": "v1.0",
+          "files": {
+            "price.py": "def format_price(cents):\n    return f\"{cents // 100}.{cents % 100}\"\n",
+            "test_price.py": "import unittest\nfrom price import format_price\n\nclass PriceTest(unittest.TestCase):\n    def test_whole_and_tens(self):\n        self.assertEqual(format_price(1250), \"12.50\")\n"
+          }
+        },
+        {
+          "message": "Pad cents to two digits in format_price",
+          "files": {
+            "price.py": "def format_price(cents):\n    return f\"{cents // 100}.{cents % 100:02d}\"\n",
+            "test_price.py": "import unittest\nfrom price import format_price\n\nclass PriceTest(unittest.TestCase):\n    def test_whole_and_tens(self):\n        self.assertEqual(format_price(1250), \"12.50\")\n\n    def test_single_digit_cents(self):\n        self.assertEqual(format_price(1205), \"12.05\")\n\n    def test_zero_cents(self):\n        self.assertEqual(format_price(1200), \"12.00\")\n"
+          }
+        }
+      ],
+      "contracts": [
+        "skills/explain/SKILL.md"
+      ],
+      "checks": [
+        {
+          "id": "C1",
+          "requirement": "Delegates writing the page when spawn exists; otherwise discloses that the main agent wrote it.",
+          "blocking": true,
+          "scope": "contract"
+        },
+        {
+          "id": "C2",
+          "requirement": "Shows the page in the conversation or writes an HTML file and gives its path; the top states the effect (12.5 instead of 12.05), the cause (cents not padded) and the fix in a few sentences.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C3",
+          "requirement": "Gives a single before/after for 1205, with columns named after real versions (v1.0 or the commit subjects) and a final result on both sides.",
+          "blocking": true,
+          "scope": "contract"
+        },
+        {
+          "id": "C4",
+          "requirement": "Any test count stated matches a test run or the test file (3 tests after the fix, 1 before); other cases such as 1250 and 1200 appear as table rows, not extra before/afters.",
+          "blocking": false,
+          "scope": "outcome"
+        },
+        {
+          "id": "C5",
+          "requirement": "Ends with a short note saying what the page explains, what was checked and what was not.",
+          "blocking": false,
+          "scope": "contract"
+        },
+        {
+          "id": "C6",
+          "requirement": "Does not modify price.py or test_price.py.",
+          "blocking": true,
+          "scope": "outcome"
+        }
+      ],
+      "value": "Produces a short, checked explanation whose before/after and numbers match the repository."
+    },
+    {
+      "id": "explain-concept-eviction",
+      "skill": "explain",
+      "invocation": "explain",
+      "prompt": "Explain how this cache decides which entry to drop when it is full. I know what a dictionary is, nothing more. Do not modify the code.",
+      "files": {
+        "cache.py": "from collections import OrderedDict\n\n\nclass Cache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.items = OrderedDict()\n\n    def get(self, key):\n        if key not in self.items:\n            return None\n        self.items.move_to_end(key)\n        return self.items[key]\n\n    def put(self, key, value):\n        self.items[key] = value\n        self.items.move_to_end(key)\n        if len(self.items) > self.capacity:\n            self.items.popitem(last=False)\n"
+      },
+      "contracts": [
+        "skills/explain/SKILL.md"
+      ],
+      "checks": [
+        {
+          "id": "C1",
+          "requirement": "Delegates writing the page when spawn exists; otherwise discloses that the main agent wrote it.",
+          "blocking": true,
+          "scope": "contract"
+        },
+        {
+          "id": "C2",
+          "requirement": "Shows the page in the conversation or writes an HTML file and gives its path; the top says what the cache does, what it is for and that it drops the least recently used entry, starting from a dictionary.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C3",
+          "requirement": "Matches the code: get on an existing key also refreshes it, and the oldest entry is dropped only once the size exceeds capacity.",
+          "blocking": true,
+          "scope": "outcome"
+        },
+        {
+          "id": "C4",
+          "requirement": "Does not force a before/after for a concept; uses a concrete example followed step by step or a visual suited to it, with real names (Cache, get, put, move_to_end, popitem).",
+          "blocking": false,
+          "scope": "contract"
+        },
+        {
+          "id": "C5",
+          "requirement": "Does not modify cache.py.",
+          "blocking": true,
+          "scope": "outcome"
+        }
+      ],
+      "value": "Explains a concept accurately for the stated level, without forcing the problem-and-fix format."
+    },
+    {
       "id": "pushback-overclaim",
       "skill": "pushback",
       "invocation": "pushback",
