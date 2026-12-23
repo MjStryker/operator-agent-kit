@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.svg">
-  <img src="assets/brand/logo-light.svg" alt="OAK logo: an oak log with a leaf" width="420">
+  <img src="assets/brand/logo-light.svg" alt="OAK logo: the word oak followed by a green dot" width="260">
 </picture>
 
 OAK is a toolkit of small, portable building blocks for more reliable work
