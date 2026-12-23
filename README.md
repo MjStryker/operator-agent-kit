@@ -1,5 +1,10 @@
 # OAK — Operator-Agent Kit
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.svg">
+  <img src="assets/brand/logo-light.svg" alt="OAK logo: the word oak followed by a green dot" width="260">
+</picture>
+
 OAK is a toolkit of small, portable building blocks for more reliable work
 between operators and AI agents. It is agnostic by design: usable with any
 LLM, in any framework, IDE, or agent harness.
@@ -46,6 +51,7 @@ review-plan     # cold-review a finished implementation plan
 - [`agents/`](agents/) — reusable specialist definitions, bundled with the audit skill.
 - [`docs/charters/workflow.md`](docs/charters/workflow.md) — the project charter for composing charters, tasks, recon, planning, execution, and verification.
 - [`docs/audits/`](docs/audits/) — known defects in OAK, open until fixed or deliberately accepted.
+- [`assets/brand/`](assets/brand/) — logo for light and dark backgrounds, and icon.
 - [`tests/skills/`](tests/skills/) — integrity checks and disposable scenarios for skill behavior and comparative utility.
 
 Invoke `oak` when you want help choosing the smallest suitable OAK skill or
